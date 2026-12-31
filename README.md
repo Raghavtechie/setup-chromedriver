@@ -4,8 +4,7 @@
 
 **A GitHub Action to set up ChromeDriver for automated testing**
 
-[![Test on Linux & macOS](https://github.com/nanasess/setup-chromedriver/actions/workflows/test.yml/badge.svg)](https://github.com/nanasess/setup-chromedriver/actions/workflows/test.yml)
-[![Test on Windows](https://github.com/nanasess/setup-chromedriver/actions/workflows/windows.yml/badge.svg)](https://github.com/nanasess/setup-chromedriver/actions/workflows/windows.yml)
+[![CI](https://github.com/nanasess/setup-chromedriver/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/nanasess/setup-chromedriver/actions/workflows/main.yml?query=branch%3Amain)
 [![GitHub release](https://img.shields.io/github/v/release/nanasess/setup-chromedriver?color=blue)](https://github.com/marketplace/actions/setup-chromedriver)
 [![License](https://img.shields.io/github/license/nanasess/setup-chromedriver?color=green)](./LICENSE)
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/nanasess?color=pink)](https://github.com/sponsors/nanasess)
