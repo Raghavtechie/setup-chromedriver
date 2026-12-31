@@ -32,6 +32,47 @@
 - 🎯 **Version Control** - Option to specify exact ChromeDriver version
 - 🛠️ **Custom Chrome Binary** - Support for custom Chrome binary names
 
+## 🤔 Do I Need This Action?
+
+Selenium 4.6 and later include
+[Selenium Manager](https://www.selenium.dev/documentation/selenium_manager/),
+which downloads a matching ChromeDriver when it finds none.
+
+**You probably do not need this action** if your tests start ChromeDriver through
+Selenium 4.6 or later and any ChromeDriver that matches your Chrome will do.
+
+**This action helps** when you:
+
+- [run ChromeDriver as a server](#running-chromedriver-as-a-server), or call the
+  `chromedriver` command yourself
+- use a WebDriver client that does not download ChromeDriver for you
+- need [a specific ChromeDriver version](#specify-chromedriver-version) or
+  [release channel](#install-from-a-release-channel)
+- want Chrome and ChromeDriver installed in
+  [a minimal Linux container](#usage-in-a-container)
+
+### Use It with Selenium
+
+Selenium Manager uses the `chromedriver` on the `PATH`, so usually there is
+nothing to configure. It ignores that one if your tests set a browser version in
+the Chrome options, or if `SE_SKIP_DRIVER_IN_PATH` is `true`.
+
+To choose the installed ChromeDriver explicitly, set `SE_CHROMEDRIVER` to the
+`chromedriver-path` output. Selenium for Java, Python (4.26 and later) and Ruby
+(4.25 and later) then skip Selenium Manager:
+
+```yaml
+steps:
+  - id: chromedriver
+    uses: nanasess/setup-chromedriver@v4.0.0 # pinning a full commit SHA is recommended
+  - run: pytest
+    env:
+      SE_CHROMEDRIVER: ${{ steps.chromedriver.outputs.chromedriver-path }}
+```
+
+Selenium for JavaScript does not read `SE_CHROMEDRIVER`. Pass the path to
+`new chrome.ServiceBuilder(path)` instead.
+
 ## 🚀 Quick Start
 
 Add this step to your workflow to automatically set up ChromeDriver:
